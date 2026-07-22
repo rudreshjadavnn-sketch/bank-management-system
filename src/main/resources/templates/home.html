@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank Management System</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <div class="logo">
+        <i class="fa-solid fa-building-columns"></i>
+        <h2>Bank System</h2>
+    </div>
+
+    <ul>
+
+        <li>
+            <a th:href="@{/}">
+                <i class="fa fa-home"></i>
+                Home
+            </a>
+        </li>
+
+        <li>
+            <a th:href="@{/customer/create}">
+                <i class="fa fa-user"></i>
+                Create Customer
+            </a>
+        </li>
+
+        <li>
+            <a th:href="@{/account/create}">
+                <i class="fa fa-wallet"></i>
+                Create Account
+            </a>
+        </li>
+
+        <li>
+            <a th:href="@{/deposit}">
+                <i class="fa fa-circle-plus"></i>
+                Deposit
+            </a>
+        </li>
+
+        <li>
+            <a th:href="@{/withdraw}">
+                <i class="fa fa-circle-minus"></i>
+                Withdraw
+            </a>
+        </li>
+
+        <li>
+    <a th:href="@{/transfer}">
+        <i class="fa fa-right-left"></i>
+        Transfer
+    </a>
+</li>
+
+        <li>
+            <a th:href="@{/balance}">
+                <i class="fa fa-money-bill-wave"></i>
+                Balance
+            </a>
+        </li>
+
+    </ul>
+
+</div>
+
+
+<div class="main-content">
+
+    <div class="topbar">
+
+        <h1>Bank Management Dashboard</h1>
+
+        <div class="admin">
+
+            <i class="fa fa-user-circle"></i>
+
+            Administrator
+
+        </div>
+
+    </div>
+
+
+    <div class="dashboard">
+
+        <div class="card">
+
+            <i class="fa fa-user"></i>
+
+            <h2>Create Customer</h2>
+
+            <p>Add a new customer.</p>
+
+            <a th:href="@{/customer/create}" class="btn">
+                Open
+            </a>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fa fa-wallet"></i>
+
+            <h2>Create Account</h2>
+
+            <p>Open a savings/current account.</p>
+
+            <a th:href="@{/account/create}" class="btn">
+                Open
+            </a>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fa fa-circle-plus"></i>
+
+            <h2>Deposit</h2>
+
+            <p>Deposit money.</p>
+
+            <a th:href="@{/deposit}" class="btn">
+                Open
+            </a>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fa fa-circle-minus"></i>
+
+            <h2>Withdraw</h2>
+
+            <p>Withdraw money.</p>
+
+            <a th:href="@{/withdraw}" class="btn">
+                Open
+            </a>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fa fa-money-bill-wave"></i>
+
+            <h2>Check Balance</h2>
+
+            <p>View account balance.</p>
+
+            <a th:href="@{/balance}" class="btn">
+                Open
+            </a>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fa fa-clock-rotate-left"></i>
+
+            <h2>Transactions</h2>
+
+            <p>Transaction history.</p>
+
+            <a th:href="@{/transactions(accountNumber='')}" class="btn">
+                Open
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

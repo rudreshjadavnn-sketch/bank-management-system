@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Customers</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <div class="logo">
+        <i class="fa-solid fa-building-columns"></i>
+        <h2>Bank System</h2>
+    </div>
+
+    <ul>
+
+        <li><a th:href="@{/}">
+            <i class="fa fa-home"></i> Home
+        </a></li>
+
+        <li><a th:href="@{/customer/create}">
+            <i class="fa fa-user"></i> Create Customer
+        </a></li>
+
+        <li><a th:href="@{/customers}">
+            <i class="fa fa-users"></i> View Customers
+        </a></li>
+
+        <li><a th:href="@{/account/create}">
+            <i class="fa fa-wallet"></i> Create Account
+        </a></li>
+
+        <li><a th:href="@{/deposit}">
+            <i class="fa fa-circle-plus"></i> Deposit
+        </a></li>
+
+        <li><a th:href="@{/withdraw}">
+            <i class="fa fa-circle-minus"></i> Withdraw
+        </a></li>
+
+        <li>
+    <a th:href="@{/transfer}">
+        <i class="fa fa-right-left"></i>
+        Transfer
+    </a>
+</li>
+
+        <li><a th:href="@{/balance}">
+            <i class="fa fa-money-bill-wave"></i> Balance
+        </a></li>
+
+    </ul>
+
+</div>
+
+<div class="main-content">
+
+    <div class="topbar">
+
+        <h1>Customers</h1>
+
+        <div class="admin">
+
+            <i class="fa fa-user-circle"></i>
+
+            Administrator
+
+        </div>
+
+    </div>
+
+    <table>
+
+        <thead>
+
+        <tr>
+
+            <th>ID</th>
+
+            <th>Customer Code</th>
+
+            <th>Name</th>
+
+            <th>Phone</th>
+
+            <th>Email</th>
+
+            <th>Address</th>
+
+        </tr>
+
+        </thead>
+
+        <tbody>
+
+        <tr th:each="customer : ${customers}">
+
+            <td th:text="${customer.customerId}"></td>
+
+            <td th:text="${customer.customerCode}"></td>
+
+            <td th:text="${customer.fullName}"></td>
+
+            <td th:text="${customer.phone}"></td>
+
+            <td th:text="${customer.email}"></td>
+
+            <td th:text="${customer.address}"></td>
+
+        </tr>
+
+        </tbody>
+
+    </table>
+
+</div>
+
+</body>
+
+</html>

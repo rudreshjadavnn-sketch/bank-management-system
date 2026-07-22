@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Create Customer</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<!-- Sidebar -->
+
+<div class="sidebar">
+
+    <div class="logo">
+
+        <i class="fa-solid fa-building-columns"></i>
+
+        <h2>Bank System</h2>
+
+    </div>
+
+    <ul>
+
+        <li><a th:href="@{/}">
+            <i class="fa fa-home"></i> Home
+        </a></li>
+
+        <li><a th:href="@{/customer/create}">
+            <i class="fa fa-user"></i> Create Customer
+        </a></li>
+
+        <li><a th:href="@{/account/create}">
+            <i class="fa fa-wallet"></i> Create Account
+        </a></li>
+
+        <li><a th:href="@{/deposit}">
+            <i class="fa fa-circle-plus"></i> Deposit
+        </a></li>
+
+        <li><a th:href="@{/withdraw}">
+            <i class="fa fa-circle-minus"></i> Withdraw
+        </a></li>
+
+        <li>
+    <a th:href="@{/transfer}">
+        <i class="fa fa-right-left"></i>
+        Transfer
+    </a>
+</li>
+
+        <li><a th:href="@{/balance}">
+            <i class="fa fa-money-bill-wave"></i> Balance
+        </a></li>
+
+    </ul>
+
+</div>
+
+<!-- Main -->
+
+<div class="main-content">
+
+    <div class="topbar">
+
+        <h1>Create Customer</h1>
+
+        <div class="admin">
+
+            <i class="fa fa-user-circle"></i>
+
+            Administrator
+
+        </div>
+
+    </div>
+
+    <div class="form-container">
+
+        <div th:if="${param.success}"
+             class="success">
+
+            Customer Created Successfully.
+
+        </div>
+
+        <form th:action="@{/customer/save}"
+              th:object="${customer}"
+              method="post">
+
+            <div class="form-group">
+
+                <label>Customer Code</label>
+
+                <input type="text"
+                       th:field="*{customerCode}"
+                       placeholder="CUST1001"
+                       required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Full Name</label>
+
+                <input type="text"
+                       th:field="*{fullName}"
+                       placeholder="Enter Full Name"
+                       required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Phone Number</label>
+
+                <input type="text"
+                       th:field="*{phone}"
+                       placeholder="9876543210"
+                       required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Email</label>
+
+                <input type="email"
+                       th:field="*{email}"
+                       placeholder="example@gmail.com">
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Address</label>
+
+                <textarea rows="4"
+                          th:field="*{address}"
+                          placeholder="Enter Address"></textarea>
+
+            </div>
+
+            <button class="btn"
+                    type="submit">
+
+                <i class="fa fa-floppy-disk"></i>
+
+                Save Customer
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
